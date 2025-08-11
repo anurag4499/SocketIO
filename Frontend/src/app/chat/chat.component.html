@@ -1,0 +1,14 @@
+<div>
+    <h1>Anurag</h1>
+  <ul>
+    
+    <li *ngFor="let msg of messages">{{ msg }}</li>
+  </ul>
+
+  <input [(ngModel)]="message" placeholder="Type a message" />
+  <button (click)="send()">Send</button>
+
+  <div>
+  <input type="file" (change)="onFileSelected($event)" />
+</div>
+</div>
