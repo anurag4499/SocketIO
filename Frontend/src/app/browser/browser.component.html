@@ -1,0 +1,21 @@
+<div>
+  <label>Browser: </label>
+  <select [(ngModel)]="browser">
+    <option value="chrome">Chrome</option>
+    <option value="firefox">Firefox</option>
+  </select>
+</div>
+
+<div>
+  <label>URL: </label>
+  <input [(ngModel)]="url" placeholder="Enter URL" />
+</div>
+
+<div>
+  <label>Screenshot File Name: </label>
+  <input [(ngModel)]="file" placeholder="example.png" />
+</div>
+
+<button (click)="openBrowser()">Open Browser</button>
+<button (click)="takeScreenshot()">Take Screenshot</button>
+<button (click)="closeBrowser()">Close Browser</button>
