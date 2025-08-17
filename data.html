@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logs Example</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <!-- <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+    #logs { background: white; padding: 10px; border: 1px solid #ccc; height: 200px; overflow-y: auto; }
+    .log-line { padding: 4px 0; border-bottom: 1px solid #eee; }
+  </style> -->
+</head>
+<body>
+  <h2>Live Logs</h2>
+  <div id="logs"></div>
+
+  <script>
+    const socket = io("http://localhost:5000");
+    const logsDiv = document.getElementById("logs");
+
+    socket.on("addLogs", (log) => {
+      const div = document.createElement("div");
+      div.className = "log-line";
+      div.textContent = log;
+      logsDiv.appendChild(div);
+
+      // Auto-scroll to latest log
+    //   logsDiv.scrollTop = logsDiv.scrollHeight;
+    });
+
+    // window.addEventListener("beforeunload", () => {
+    //   socket.disconnect(); // closes socket cleanly
+    // });
+  </script>
+</body>
+</html>
